@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart - Premium Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lexend:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 11V7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7V11M5 9H19L20 21H4L5 9Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>LuxeCart</span>
+            </div>
+            <button id="add-item-btn" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="icon-add">
+                    <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Add Item
+            </button>
+        </header>
+
+        <section class="cart-layout">
+            <div class="cart-items-container">
+                <h1 class="section-title">Your Bag</h1>
+                <ul id="cart-list" class="cart-list">
+                    <!-- Items will be injected here -->
+                </ul>
+            </div>
+
+            <aside class="cart-summary">
+                <h2 class="section-title">Order Summary</h2>
+
+                <div class="promo-section">
+                    <label for="promo-code-input" class="sr-only">Promo Code</label>
+                    <div class="input-group">
+                        <input type="text" id="promo-code-input" placeholder="Promo Code" class="input-field">
+                        <button id="apply-promo-btn" class="btn btn-secondary">Apply</button>
+                    </div>
+                    <p id="promo-message" class="promo-message"></p>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal" class="amount">$0.00</span>
+                    </div>
+
+                    <div id="discount-row" class="summary-row discount hidden">
+                        <div class="discount-label">
+                            <span>Discount</span>
+                            <span id="discount-badge" class="badge"></span>
+                            <button id="remove-promo-btn" class="btn-icon-small"
+                                aria-label="Remove promo code">✕</button>
+                        </div>
+                        <span id="discount-amount" class="amount text-green">-$0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping-price" class="amount">$0.00</span>
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total" class="amount">$0.00</span>
+                    </div>
+                </div>
+
+                <button id="checkout-btn" class="btn btn-primary btn-block btn-checkout">
+                    <span>Checkout</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Modal: Add/Edit Item -->
+    <div id="item-modal" class="modal-overlay hidden">
+        <div class="modal card">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Item</h2>
+                <button class="btn-close" onclick="hideItemModal()">✕</button>
+            </div>
+            <form id="item-form" class="modal-body form-stack">
+                <input type="hidden" id="item-id-input">
+
+                <div class="form-group">
+                    <label for="item-name">Product Name</label>
+                    <input type="text" id="item-name" required placeholder="e.g. Neon Sneakers">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-price">Price ($)</label>
+                        <input type="number" id="item-price" required min="0" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-order-limit">Limit</label>
+                        <input type="number" id="item-order-limit" required min="1" placeholder="10">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-image">Image URL</label>
+                    <input type="text" id="item-image" required placeholder="https://... or img/filename.png">
+                </div>
+
+                <div class="form-group">
+                    <label for="item-description">Description</label>
+                    <input type="text" id="item-description" placeholder="Short description...">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-text" onclick="hideItemModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Delete Confirmation -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal card modal-small">
+            <div class="modal-header">
+                <h2>Remove Item</h2>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to remove this item from your cart? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="hideDeleteModal()">Cancel</button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast / Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Order Limit Popup (Custom) -->
+    <div id="limit-popup" class="modal-overlay hidden">
+        <div class="modal card modal-small text-center">
+            <div class="icon-circle error">!</div>
+            <h2>Order Limit Reached</h2>
+            <p>You cannot add more of this item.</p>
+            <button onclick="hideLimitPopup()" class="btn btn-primary mt-4">Understood</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
